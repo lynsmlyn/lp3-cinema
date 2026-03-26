@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CINEMAX - Carrinho</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d0d0d; color: #f0f0f0; font-family: 'Segoe UI', sans-serif; }
+    nav {
+      background: #cc0000; padding: 0 40px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 24px; font-weight: 900; letter-spacing: 4px; color: white; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav ul li a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: background 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active { background: rgba(0,0,0,0.25); color: white; }
+    .cart-link { position: relative; }
+    #cart-count {
+      position: absolute; top: -6px; right: -6px;
+      background: white; color: #cc0000; font-size: 11px; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: none; align-items: center; justify-content: center;
+    }
+
+    .page-header { padding: 80px 20px 40px; text-align: center; }
+    .page-header h1 { font-size: clamp(36px, 8vw, 72px); letter-spacing: 8px; }
+    .page-header p { color: #888; margin-top: 12px; font-size: 16px; }
+
+    .cart-container { max-width: 760px; margin: 0 auto; padding: 20px 40px 80px; }
+
+    .empty-state { text-align: center; padding: 80px 20px; }
+    .empty-state .icon { font-size: 80px; opacity: 0.2; }
+    .empty-state p { color: #777; font-size: 16px; margin: 20px 0; }
+    .btn {
+      display: inline-block; padding: 12px 28px; border-radius: 8px;
+      text-decoration: none; font-size: 14px; font-weight: 600; transition: all 0.2s;
+    }
+    .btn-red { background: #cc0000; color: white; border: none; cursor: pointer; }
+    .btn-red:hover { background: #aa0000; }
+    .btn-outline { background: transparent; color: #ccc; border: 1.5px solid #333; }
+    .btn-outline:hover { background: #1a1a1a; }
+
+    .cart-item {
+      background: #161616; border: 1px solid #2a2a2a; border-radius: 12px;
+      padding: 16px; display: flex; gap: 16px; align-items: center; margin-bottom: 12px;
+    }
+    .cart-item img { width: 70px; height: 100px; object-fit: cover; border-radius: 8px; flex-shrink: 0; }
+    .item-info { flex: 1; }
+    .item-info h3 { font-size: 18px; letter-spacing: 1px; }
+    .item-info .genre { color: #666; font-size: 12px; margin-top: 4px; }
+    .item-info .meta { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+    .item-info .duration { color: #888; font-size: 12px; }
+    .rating-badge { padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; color: #000; }
+    .btn-remove {
+      background: transparent; border: none; color: #555; cursor: pointer;
+      font-size: 20px; padding: 8px; border-radius: 8px; transition: color 0.2s;
+      flex-shrink: 0;
+    }
+    .btn-remove:hover { color: #cc0000; }
+    .cart-actions {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 24px; border-top: 1px solid #2a2a2a; flex-wrap: wrap; gap: 12px;
+    }
+
+    footer { background: #111; border-top: 1px solid #2a2a2a; padding: 40px; text-align: center; }
+    footer p { color: #555; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">🎬 CINEMAX</a>
+  <ul>
+    <li><a href="/">Início</a></li>
+    <li><a href="/sobre">Sobre Nós</a></li>
+    <li><a href="/filmes">Filmes</a></li>
+    <li><a href="/datas">Datas</a></li>
+    <li><a href="/contato">Contato</a></li>
+    <li><a href="/carrinho" class="cart-link active">🛒 Carrinho<span id="cart-count"></span></a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>CARRINHO</h1>
+  <p id="cart-subtitle">Carregando...</p>
+</div>
+
+<div class="cart-container" id="cart-container"></div>
+
+<footer><p>© 2026 CINEMAX. Todos os direitos reservados.</p></footer>
+
+<script>
+  let cart = JSON.parse(localStorage.getItem('cinemaCart') || '[]');
+
+  function updateCartBadge() {
+    const badge = document.getElementById('cart-count');
+    if (cart.length > 0) { badge.style.display = 'flex'; badge.textContent = cart.length; }
+    else badge.style.display = 'none';
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(m => m.id !== id);
+    localStorage.setItem('cinemaCart', JSON.stringify(cart));
+    updateCartBadge();
+    render();
+  }
+
+  function render() {
+    const container = document.getElementById('cart-container');
+    const subtitle = document.getElementById('cart-subtitle');
+
+    if (cart.length === 0) {
+      subtitle.textContent = 'Seu carrinho está vazio';
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="icon">🛒</div>
+          <p>Nenhum filme adicionado ainda. Explore nosso catálogo!</p>
+          <a href="/filmes" class="btn btn-red">Ver Filmes</a>
+        </div>`;
+      return;
+    }
+
+    subtitle.textContent = `Você tem ${cart.length} filme(s) no carrinho`;
+    container.innerHTML = cart.map(m => `
+      <div class="cart-item">
+        <img src="${m.poster}" alt="${m.title}"/>
+        <div class="item-info">
+          <h3>${m.title}</h3>
+          <p class="genre">${m.genre}</p>
+          <div class="meta">
+            <span class="duration">⏱ ${m.duration}</span>
+            <span class="rating-badge" style="background:${m.ratingColor}">${m.rating}</span>
+          </div>
+        </div>
+        <button class="btn-remove" onclick="removeFromCart(${m.id})">🗑</button>
+      </div>
+    `).join('') + `
+      <div class="cart-actions">
+        <a href="/filmes" class="btn btn-outline">← Continuar Comprando</a>
+        <a href="/datas" class="btn btn-red">Ver Sessões Disponíveis</a>
+      </div>`;
+  }
+
+  updateCartBadge();
+  render();
+</script>
+</body>
+</html>

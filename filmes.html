@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CINEMAX - Filmes</title>
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #0d0d0d;
+      color: #f0f0f0;
+      font-family: Arial;
+    }
+
+    nav {
+      background: #cc0000;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 10px;
+    }
+
+    .logo {
+      font-weight: bold;
+      font-size: 20px;
+    }
+
+    .page-header {
+      text-align: center;
+      padding: 30px;
+    }
+
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .movie-card {
+      background: #161616;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .movie-card img {
+      width: 100%;
+    }
+
+    .card-body {
+      padding: 10px;
+      text-align: center;
+    }
+
+    button {
+      background: #cc0000;
+      color: white;
+      border: none;
+      padding: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+
+<nav>
+  <a href="/" class="logo">🎬 CINEMAX</a>
+
+  <div>
+    <a href="/">Início</a>
+    <a href="/filmes">Filmes</a>
+    <a href="/sobre">Sobre</a>
+    <a href="/contato">Contato</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Filmes em Cartaz</h1>
+</div>
+
+<div class="movies-grid" id="movies-grid"></div>
+
+<script>
+const movies = [
+  { title: "Pânico", year: 1996, poster: "https://www.papodecinema.com.br/wp-content/uploads/2023/07/20230728-todo-mundo-em-panico-papo-de-cinema-cartaz.webp" },
+  { title: "Invocação do Mal", year: 2013, poster: "https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg" },
+  { title: "Zootopia", year: 2016, poster: "https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg" },
+  {title: " O massacre da Serra Elétrica", year:1987, poster: "https://tse3.mm.bing.net/th/id/OIP.K_0khsjESkirucLPXcEgCwHaKq?rs=1&pid=ImgDetMain&o=7&rm=3"}
+];
+
+const grid = document.getElementById("movies-grid");
+
+grid.innerHTML = movies.map(m => `
+  <div class="movie-card">
+    <img src="${m.poster}">
+    <div class="card-body">
+      <h3>${m.title}</h3>
+      <p>${m.year}</p>
+      <button>Adicionar</button>
+    </div>
+  </div>
+`).join("");
+</script>
+
+</body>
+</html>

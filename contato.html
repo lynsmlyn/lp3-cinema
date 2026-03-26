@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CINEMAX - Contato</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d0d0d; color: #f0f0f0; font-family: 'Segoe UI', sans-serif; }
+    nav {
+      background: #cc0000; padding: 0 40px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 24px; font-weight: 900; letter-spacing: 4px; color: white; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav ul li a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: background 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active { background: rgba(0,0,0,0.25); color: white; }
+    .cart-link { position: relative; }
+    #cart-count {
+      position: absolute; top: -6px; right: -6px;
+      background: white; color: #cc0000; font-size: 11px; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: none; align-items: center; justify-content: center;
+    }
+
+    .page-header { padding: 80px 20px 40px; text-align: center; }
+    .page-header h1 { font-size: clamp(36px, 8vw, 72px); letter-spacing: 8px; }
+    .page-header p { color: #888; margin-top: 12px; font-size: 16px; }
+
+    .contact-grid {
+      display: grid; grid-template-columns: 1fr;
+      gap: 32px; max-width: 1000px; margin: 0 auto; padding: 20px 40px 80px;
+    }
+    @media(min-width: 768px) { .contact-grid { grid-template-columns: 1fr 1fr; } }
+
+    .form-card, .info-card {
+      background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; padding: 32px;
+    }
+    .form-group { margin-bottom: 20px; }
+    label { display: block; font-size: 13px; font-weight: 600; color: #ccc; margin-bottom: 8px; }
+    input, textarea {
+      width: 100%; background: #1e1e1e; border: 1px solid #333; color: #f0f0f0;
+      border-radius: 8px; padding: 10px 14px; font-size: 14px; font-family: inherit;
+      outline: none; transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus { border-color: #cc0000; }
+    textarea { min-height: 130px; resize: vertical; }
+    .btn-submit {
+      width: 100%; background: #cc0000; color: white; border: none; border-radius: 8px;
+      padding: 13px; font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-submit:hover { background: #aa0000; }
+    .btn-submit:disabled { background: #333; color: #666; cursor: default; }
+
+    .success-msg {
+      display: none; background: #0a2e0a; border: 1px solid #1a5e1a;
+      color: #4caf50; border-radius: 8px; padding: 14px; margin-top: 16px;
+      text-align: center; font-size: 14px;
+    }
+
+    .info-section { margin-bottom: 28px; }
+    .info-section h3 { font-size: 16px; letter-spacing: 3px; margin-bottom: 16px; }
+    .info-item { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+    .info-icon {
+      width: 40px; height: 40px; background: rgba(204,0,0,0.12);
+      border-radius: 8px; display: flex; align-items: center; justify-content: center;
+      font-size: 18px; flex-shrink: 0;
+    }
+    .info-item p { font-size: 13px; font-weight: 600; color: #ccc; }
+    .info-item span { font-size: 13px; color: #777; }
+    .hours-row { display: flex; justify-content: space-between; font-size: 13px; padding: 6px 0; border-bottom: 1px solid #1e1e1e; }
+    .hours-row:last-child { border: none; }
+    .hours-row span:last-child { color: #fff; font-weight: 600; }
+
+    footer { background: #111; border-top: 1px solid #2a2a2a; padding: 40px; text-align: center; }
+    footer p { color: #555; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo"> CINEMAX</a>
+  <ul>
+    <li><a href="/">Início</a></li>
+    <li><a href="/sobre">Sobre Nós</a></li>
+    <li><a href="/filmes">Filmes</a></li>
+    <li><a href="/datas">Datas</a></li>
+    <li><a href="/contato" class="active">Contato</a></li>
+    <li><a href="/carrinho" class="cart-link">🛒 Carrinho<span id="cart-count"></span></a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>CONTATO</h1>
+  <p>Entre em contato conosco. Responderemos o mais rápido possível!</p>
+</div>
+
+<div class="contact-grid">
+  <div class="form-card">
+    <div class="form-group">
+      <label for="nome">Nome *</label>
+      <input id="nome" type="text" placeholder="Seu nome completo"/>
+    </div>
+    <div class="form-group">
+      <label for="email">E-mail *</label>
+      <input id="email" type="email" placeholder="seu@email.com"/>
+    </div>
+    <div class="form-group">
+      <label for="assunto">Assunto</label>
+      <input id="assunto" type="text" placeholder="Assunto da mensagem"/>
+    </div>
+    <div class="form-group">
+      <label for="mensagem">Mensagem *</label>
+      <textarea id="mensagem" placeholder="Escreva sua mensagem aqui..."></textarea>
+    </div>
+    <button class="btn-submit" id="btn-submit" onclick="enviar()">
+       Enviar Mensagem
+    </button>
+    <div class="success-msg" id="success-msg"> Mensagem enviada com sucesso! Entraremos em contato em breve.</div>
+  </div>
+
+  <div>
+    <div class="info-card" style="margin-bottom:20px">
+      <div class="info-section">
+        <h3>INFORMAÇÕES DE CONTATO</h3>
+        <div class="info-item">
+          <div class="info-icon"></div>
+          <div><p>Endereço</p><span>Av. Principal, 1234 - Centro, São Paulo - SP</span></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"></div>
+          <div><p>Telefone</p><span>(11) 99999-9999</span></div>
+        </div>
+        <div class="info-item">
+          <div class="info-icon"></div>
+          <div><p>E-mail</p><span>contato@cinemax.com.br</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="info-card">
+      <h3 style="font-size:16px;letter-spacing:3px;margin-bottom:16px">HORÁRIOS</h3>
+      <div class="hours-row"><span style="color:#777">Segunda a Sexta</span><span>14h - 00h</span></div>
+      <div class="hours-row"><span style="color:#777">Sábados e Domingos</span><span>12h - 01h</span></div>
+      <div class="hours-row"><span style="color:#777">Feriados</span><span>12h - 00h</span></div>
+    </div>
+  </div>
+</div>
+
+<footer><p>© 2026 CINEMAX. Todos os direitos reservados.</p></footer>
+
+<script>
+  const cart = JSON.parse(localStorage.getItem('cinemaCart') || '[]');
+  const badge = document.getElementById('cart-count');
+  if (cart.length > 0) { badge.style.display = 'flex'; badge.textContent = cart.length; }
+
+  function enviar() {
+    const nome = document.getElementById('nome').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const mensagem = document.getElementById('mensagem').value.trim();
+    if (!nome || !email || !mensagem) { alert('Preencha os campos obrigatórios: Nome, E-mail e Mensagem.'); return; }
+
+    const btn = document.getElementById('btn-submit');
+    btn.disabled = true;
+    btn.textContent = 'Enviando...';
+    setTimeout(() => {
+      btn.textContent = ' Enviado!';
+      document.getElementById('success-msg').style.display = 'block';
+      document.getElementById('nome').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('assunto').value = '';
+      document.getElementById('mensagem').value = '';
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = ' Enviar Mensagem';
+        document.getElementById('success-msg').style.display = 'none';
+      }, 4000);
+    }, 1500);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CINEMAX - Datas e Sessões</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d0d0d; color: #f0f0f0; font-family: 'Segoe UI', sans-serif; }
+    nav {
+      background: #cc0000; padding: 0 40px; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { font-size: 24px; font-weight: 900; letter-spacing: 4px; color: white; text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 8px; }
+    nav ul li a {
+      color: rgba(255,255,255,0.85); text-decoration: none;
+      padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 500; transition: background 0.2s;
+    }
+    nav ul li a:hover, nav ul li a.active { background: rgba(0,0,0,0.25); color: white; }
+    .cart-link { position: relative; }
+    #cart-count {
+      position: absolute; top: -6px; right: -6px;
+      background: white; color: #cc0000; font-size: 11px; font-weight: 700;
+      width: 18px; height: 18px; border-radius: 50%;
+      display: none; align-items: center; justify-content: center;
+    }
+
+    .page-header { padding: 80px 20px 40px; text-align: center; }
+    .page-header h1 { font-size: clamp(36px, 8vw, 72px); letter-spacing: 8px; }
+    .page-header p { color: #888; margin-top: 12px; font-size: 16px; }
+
+    .sessions-container { max-width: 1000px; margin: 0 auto; padding: 20px 40px 80px; display: flex; flex-direction: column; gap: 24px; }
+
+    .session-card {
+      background: #161616; border: 1px solid #2a2a2a; border-radius: 12px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    @media(min-width: 600px) { .session-card { flex-direction: row; } }
+    .session-card img { width: 100%; height: 200px; object-fit: cover; }
+    @media(min-width: 600px) { .session-card img { width: 140px; height: auto; } }
+    .session-info { flex: 1; padding: 24px; }
+    .movie-title-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .movie-title-row h3 { font-size: 22px; letter-spacing: 2px; }
+    .rating-badge { padding: 2px 10px; border-radius: 4px; font-size: 11px; font-weight: 700; color: #000; }
+    .movie-meta { color: #888; font-size: 12px; display: flex; align-items: center; gap: 4px; }
+    .sessions-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .session-slot {
+      background: #1e1e1e; border: 1px solid #333; border-radius: 8px;
+      padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .session-slot .date { font-size: 13px; color: #fff; display: flex; align-items: center; gap: 6px; }
+    .session-slot .time { font-size: 13px; color: #aaa; display: flex; align-items: center; gap: 6px; }
+    .session-slot .sala { font-size: 11px; color: #666; display: flex; align-items: center; gap: 6px; }
+    .dot { width: 6px; height: 6px; background: #cc0000; border-radius: 50%; flex-shrink: 0; }
+
+    footer { background: #111; border-top: 1px solid #2a2a2a; padding: 40px; text-align: center; }
+    footer p { color: #555; font-size: 12px; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo"> CINEMAX</a>
+  <ul>
+    <li><a href="/">Início</a></li>
+    <li><a href="/sobre">Sobre Nós</a></li>
+    <li><a href="/filmes">Filmes</a></li>
+    <li><a href="/datas" class="active">Datas</a></li>
+    <li><a href="/contato">Contato</a></li>
+    <li><a href="/carrinho" class="cart-link"> Carrinho<span id="cart-count"></span></a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <h1>SESSÕES & DATAS</h1>
+  <p>Confira os horários e datas de exibição dos filmes</p>
+</div>
+
+<div class="sessions-container" id="sessions-container"></div>
+
+<footer><p>© 2026 CINEMAX. Todos os direitos reservados.</p></footer>
+
+<script>
+  const movies = [
+    { id: 1, title: "Pânico", duration: "1h 51min", rating: "16+", ratingColor: "#FFD700", poster: "https://www.papodecinema.com.br/wp-content/uploads/2023/07/20230728-todo-mundo-em-panico-papo-de-cinema-cartaz.webp", sessions: [{ date: "28 Mar 2026", time: "19:00", sala: "Sala 1" }, { date: "29 Mar 2026", time: "21:30", sala: "Sala 3" }, { date: "30 Mar 2026", time: "22:00", sala: "Sala 1" }] },
+    { id: 2, title: "Invocação do Mal", duration: "1h 52min", rating: "16+", ratingColor: "#FFD700", poster: "https://image.tmdb.org/t/p/w500/wVYREutTvI2tmxr6ujrHT704wGF.jpg", sessions: [{ date: "28 Mar 2026", time: "20:00", sala: "Sala 2" }, { date: "29 Mar 2026", time: "22:00", sala: "Sala 1" }, { date: "31 Mar 2026", time: "19:30", sala: "Sala 2" }] },
+    { id: 3, title: "Zootopia", duration: "1h 48min", rating: "Livre", ratingColor: "#00C853", poster: "https://image.tmdb.org/t/p/w500/hlK0e0wAQ3VLuJcsfIYPvb4JVud.jpg", sessions: [{ date: "28 Mar 2026", time: "14:00", sala: "Sala 3" }, { date: "29 Mar 2026", time: "16:00", sala: "Sala 2" }, { date: "30 Mar 2026", time: "14:30", sala: "Sala 3" }] },
+    { id: 4, title: "O Massacre da Serra Elétrica", duration: "1h 23min", rating: "18+", ratingColor: "#FF1744", poster: "https://tse3.mm.bing.net/th/id/OIP.K_0khsjESkirucLPXcEgCwHaKq?rs=1&pid=ImgDetMain&o=7&rm=3", sessions: [{ date: "28 Mar 2026", time: "23:00", sala: "Sala 1" }, { date: "30 Mar 2026", time: "23:30", sala: "Sala 2" }, { date: "01 Abr 2026", time: "22:00", sala: "Sala 1" }] },
+    { id: 5, title: "O Iluminado", duration: "2h 26min", rating: "16+", ratingColor: "#FFD700", poster: "https://image.tmdb.org/t/p/w500/b6ko0IKC8MdYBBPkkA1aBPLe2yz.jpg", sessions: [{ date: "29 Mar 2026", time: "20:30", sala: "Sala 3" }, { date: "30 Mar 2026", time: "21:00", sala: "Sala 1" }, { date: "01 Abr 2026", time: "19:00", sala: "Sala 3" }] },
+  ];
+
+  const cart = JSON.parse(localStorage.getItem('cinemaCart') || '[]');
+  const badge = document.getElementById('cart-count');
+  if (cart.length > 0) { badge.style.display = 'flex'; badge.textContent = cart.length; }
+
+  const container = document.getElementById('sessions-container');
+  container.innerHTML = movies.map(m => `
+    <div class="session-card">
+      <img src="${m.poster}" alt="${m.title}"/>
+      <div class="session-info">
+        <div class="movie-title-row">
+          <h3>${m.title}</h3>
+          <span class="rating-badge" style="background:${m.ratingColor}">${m.rating}</span>
+          <span class="movie-meta">⏱ ${m.duration}</span>
+        </div>
+        <div class="sessions-grid">
+          ${m.sessions.map(s => `
+            <div class="session-slot">
+              <span class="date"><span class="dot"></span> ${s.date}</span>
+              <span class="time"> ${s.time}</span>
+              <span class="sala"> ${s.sala}</span>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+</script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CINEMAX</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial;
+    background: #0d0d0d;
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    background: #e50914;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
+.menu a:hover {
+    opacity: 0.7;
+}
+
+/* HERO */
+.hero {
+    height: 90vh;
+    background: url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba") no-repeat center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay {
+    background: rgba(0,0,0,0.7);
+    padding: 40px;
+    border-radius: 10px;
+}
+
+.hero h1 {
+    font-size: 60px;
+    letter-spacing: 5px;
+}
+
+.hero p {
+    margin: 20px 0;
+    color: #ccc;
+    font-size: 18px;
+}
+
+.buttons {
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 5px;
+    display: inline-block;
+}
+
+.btn-red {
+    background: #e50914;
+    color: white;
+}
+
+.btn-dark {
+    background: #111;
+    color: white;
+    border: 1px solid #444;
+}
+</style>
+
+</head>
+
+<body>
+
+
+<nav>
+    <div class="logo"> CINEMAX</div>
+
+    <div class="menu">
+        <a href="/">Início</a>
+        <a href="/sobre">Sobre Nós</a>
+        <a href="/filmes">Filmes</a>
+        <a href="/datas">Datas</a>
+        <a href="/contato">Contato</a>
+    </div>
+</nav>
+
+
+<section class="hero">
+    <div class="overlay">
+        <h1>CINEMAX</h1>
+
+        <p>
+            A melhor experiência cinematográfica da cidade.
+            Mergulhe em histórias inesquecíveis.
+        </p>
+
+        <div class="buttons">
+            <a href="/filmes" class="btn btn-red">🎟 Ver Filmes em Cartaz</a>
+            <a href="/datas" class="btn btn-dark">Ver Sessões</a>
+        </div>
+    </div>
+</section>
+
+</body>
+</html>
